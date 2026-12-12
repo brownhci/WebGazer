@@ -182,7 +182,11 @@ function checkEyesInValidationBox() {
  * @param {y} y - The y co-ordinate of the desired point to plot
  */
 function drawCoordinates(colour,x,y){
-  var ctx = document.getElementById("plotting_canvas").getContext('2d', { willReadFrequently: true });
+  const canvas = document.getElementById("plotting_canvas");
+  if (canvas === null) {
+    return;
+  }
+  var ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.fillStyle = colour; // Red color
   ctx.beginPath();
   ctx.arc(x, y, 5, 0, Math.PI * 2, true);
@@ -1157,8 +1161,11 @@ webgazer.getVideoPreviewToCameraResolutionRatio = function() {
   return [webgazer.params.videoViewerWidth / videoElement.videoWidth, webgazer.params.videoViewerHeight / videoElement.videoHeight];
 }
 
-/*
- * Gets the fifty most recent tracker predictions
+/**
+ * Gets recent gaze coordinates collected while `webgazer.params.storingPoints`
+ * is true. Recording to this buffer is off by default.
+ * @returns {Array[]} The x and y buffers, each with 50 slots. Unfilled slots
+ * are empty. The buffers wrap as new predictions are collected.
  */
 webgazer.getStoredPoints = function() {
   return [xPast50, yPast50];
