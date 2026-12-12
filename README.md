@@ -53,6 +53,19 @@ or you can you do
 import webgazer from 'webgazer'
 ````
 
+### Collecting recent gaze predictions
+
+Once WebGazer is running and calibrated, enable `webgazer.params.storingPoints` to collect predictions for `getStoredPoints()`. This buffer is off by default.
+
+```js
+webgazer.params.storingPoints = true;
+await new Promise((resolve) => setTimeout(resolve, 5000));
+webgazer.params.storingPoints = false;
+const [xPoints, yPoints] = webgazer.getStoredPoints();
+```
+
+The two arrays hold the x and y coordinates, with 50 slots each. Slots stay empty until WebGazer records a prediction there. Once the buffer fills, new predictions overwrite earlier slots. The collected coordinates remain available when recording stops.
+
 ### How to run the Example HTML files
 
 Within the /www directory there are two example HTML files:
